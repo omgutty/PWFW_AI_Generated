@@ -1,0 +1,48 @@
+{
+  "name": "playwright-automation-framework",
+  "version": "1.0.0",
+  "description": "Comprehensive Playwright E2E + REST API testing framework with TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:headed": "playwright test --headed",
+    "test:api": "playwright test tests/e2e/api",
+    "test:ui:tests": "playwright test tests/e2e/ui",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "report": "allure generate --clean -o allure-report && allure open",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "build": "tsc",
+    "clean": "rm -rf test-results allure-results",
+    "pretest": "npm run lint",
+    "posttest": "npm run report"
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing",
+    "typescript",
+    "api",
+    "rest"
+  ],
+  "author": "QA Automation Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "allure-playwright": "^2.13.0",
+    "eslint": "^8.54.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1"
+  }
+}
